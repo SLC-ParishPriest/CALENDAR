@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 堂區年曆 · 聖老楞佐堂</title>
+<meta name="description" content="聖老楞佐堂 2027 年全年禮儀及堂區活動日程，按禮儀年季節著色。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;800&display=swap">
+<style>html,body{margin:0;background:#fff}body{font-family:"Noto Sans TC",system-ui,sans-serif;padding:16px}</style>
+</head>
+<body>
+<div id="slc-cal-2027"></div>
+<script>
+(function(){
+var host = document.getElementById("slc-cal-2027");
+if (!host || host.shadowRoot) return;
+var root = host.attachShadow({mode:"open"});
+root.innerHTML = `
+<style>
+:host{display:block;position:relative;font-family:inherit;color:#1d1726;--vio:#5b2a86;--grn:#2f7d4f;--gld:#c99a1e;--red:#b3261e;--act:#e4572e;--lit:#241a35;--mute:#6c6477;--rule:#e6e1ec;--panel:#f7f4fa;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+.w{max-width:1240px;margin:0 auto;font-size:16px;line-height:1.55}
+h2,h3{font-family:inherit;margin:0;line-height:1.15;color:#1d1726}
+.ttl{font-size:clamp(26px,3.6vw,38px);font-weight:800}
+.sub{color:var(--mute);margin:4px 0 0}
+.year{position:relative;height:190px;margin-top:14px}
+.year svg{position:absolute;inset:0;width:100%;height:100%}
+.year svg text{font-family:inherit;font-size:13px;fill:#1d1726;paint-order:stroke;stroke:#fff;stroke-width:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend .dot{border-radius:50%}
+.bar{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;padding:12px 0;margin:16px 0 22px;border-block:1px solid var(--rule)}
+.chip{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--rule);background:#fff;color:#1d1726;cursor:pointer;white-space:nowrap;line-height:1.2;box-shadow:none;text-transform:none;letter-spacing:0}
+.chip[aria-pressed=true]{background:#1d1726;color:#fff;border-color:#1d1726}
+.chip:focus-visible,.day:focus-visible,.ev:focus-visible,.x:focus-visible{outline:3px solid var(--gld);outline-offset:2px}
+.months{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+@media(max-width:1000px){.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.months{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.months{grid-template-columns:1fr}}
+.mo h3{font-size:19px;margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}
+.wd{font-size:12px;color:var(--mute);text-align:center}
+.day{font:inherit;position:relative;aspect-ratio:1/1.05;border:0;border-radius:5px;padding:2px 0 0;margin:0;font-size:13px;font-variant-numeric:tabular-nums;text-align:center;cursor:default;color:#1d1726;background:color-mix(in srgb,var(--s) 13%,#fff);box-shadow:none;min-height:0;line-height:1.3}
+.day.has{cursor:pointer;font-weight:700}
+.day.sun{color:var(--red)}
+.day .dots{position:absolute;left:0;right:0;bottom:3px;display:flex;justify-content:center;gap:2px}
+.day .dots i{width:5px;height:5px;border-radius:50%}
+.day.today{box-shadow:inset 0 0 0 2px #1d1726}
+.agh{font-size:clamp(22px,3vw,30px);font-weight:800;margin:40px 0 16px}
+.agenda{display:grid;gap:30px}
+.am{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 26px;border-top:3px solid var(--s);padding-top:12px}
+.am h3{font-size:26px}
+.am .sea{font-size:13px;color:var(--mute);margin-top:6px}
+.ev{display:grid;grid-template-columns:4.6em 6.4em minmax(0,1fr);gap:4px 14px;padding:9px 6px;border-bottom:1px solid var(--rule);cursor:pointer;border-radius:6px}
+.ev:hover{background:var(--panel)}
+.ev .dt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ev .dt small{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.ev .tm{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.ev .ti::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c);vertical-align:1px}
+.ev .pl{font-size:13px;color:var(--mute)}
+.ev.rec .ti{color:var(--mute)}
+.empty{color:var(--mute);font-size:15px;padding:8px 6px}
+@media(max-width:720px){.am{grid-template-columns:1fr}}
+@media(max-width:480px){.ev{grid-template-columns:4.2em minmax(0,1fr)}.ev .tm{grid-column:1;grid-row:2;font-size:13px}.ev .ti{grid-column:2;grid-row:1/3}}
+.ov{position:fixed;inset:0;background:rgba(10,6,16,.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:999999}
+.ov.on{display:flex}
+.ov.inframe{position:absolute;align-items:flex-start}
+.card{background:#fff;border-radius:14px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:22px 22px 18px;border-top:8px solid var(--s)}
+.card h3{font-size:22px;margin:2px 0 8px}
+.card p{margin:2px 0;color:#1d1726}
+.card .hd{color:var(--mute);font-size:14px}
+.card hr{border:0;border-top:1px solid var(--rule);margin:14px 0}
+.x{float:right;min-width:44px;min-height:44px;border:0;background:none;font-size:26px;cursor:pointer;margin:-12px -10px 0 0;color:#1d1726;box-shadow:none;padding:0}
+.foot{font-size:13px;color:var(--mute);margin-top:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<div class="w">
+ <h2 class="ttl">2027 堂區年曆</h2>
+ <p class="sub">聖老楞佐堂全年禮儀及堂區活動，按禮儀年季節著色。點選日期查看詳情。</p>
+ <div class="year"><svg id="ysvg" aria-label="全年禮儀季節及活動"></svg></div>
+ <div class="legend" id="legend"></div>
+ <div class="bar">
+  <button class="chip" id="f-lit" aria-pressed="true">禮儀</button>
+  <button class="chip" id="f-act" aria-pressed="true">堂區活動</button>
+  <button class="chip" id="f-rec" aria-pressed="true">每月恆常敬禮</button>
+ </div>
+ <div class="months" id="months"></div>
+ <h2 class="agh">逐月日程</h2>
+ <div class="agenda" id="agenda"></div>
+ <p class="foot" id="foot">日程如有更改，以堂區通告為準。<span id="upd">資料：2026年12月13日備份</span></p>
+</div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="日程詳情"><div class="card" id="card"></div></div>`;
+var $ = function(id){ return root.getElementById(id); };
+/* ===== DATA SOURCE =====
+   CSV_URL: the "Publish to web" CSV link of the 公開日程 tab. SNAPSHOT is used until it loads, or if it can't load. */
+var CSV_URL = "__CSV_URL__";
+var SNAPSHOT = [{"d": "2027-01-01", "t": "08:30", "e": "09:30", "title": "天主之母節彌撒", "cat": "禮儀"}, {"d": "2027-01-01", "t": "09:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 9:30（天主之母節）"}, {"d": "2027-01-01", "t": "10:00", "e": "14:00", "title": "天主之母家庭Party / 嘉年華", "cat": "活動"}, {"d": "2027-01-02", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-01-03", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-01-16", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-01-16", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：包神父"}, {"d": "2027-01-17", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-01-24", "t": "10:30", "e": "13:30", "title": "第二屆兒童聖經日", "cat": "活動"}, {"d": "2027-02-05", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30；20:00 除夕謝主彌撒"}, {"d": "2027-02-05", "t": "20:00", "e": "21:00", "title": "除夕謝主彌撒", "cat": "禮儀"}, {"d": "2027-02-06", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-02-06", "t": "10:00", "e": "11:00", "title": "新春求恩彌撒", "cat": "禮儀"}, {"d": "2027-02-07", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-02-10", "t": "08:00", "e": "09:00", "title": "聖灰星期三彌撒", "cat": "禮儀"}, {"d": "2027-02-10", "t": "20:00", "e": "21:00", "title": "聖灰星期三彌撒", "cat": "禮儀"}, {"d": "2027-02-12", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-02-14", "t": "11:30", "e": "12:45", "title": "新春團拜", "cat": "活動"}, {"d": "2027-02-18", "t": "18:30", "e": "20:00", "title": "四旬期修和聖事", "cat": "禮儀"}, {"d": "2027-02-19", "t": "18:30", "e": "19:45", "title": "四旬期修和聖事", "cat": "禮儀"}, {"d": "2027-02-19", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-02-20", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-02-20", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：劉執事"}, {"d": "2027-02-21", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-02-26", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-03-05", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30；20:00 拜苦路"}, {"d": "2027-03-05", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-03-06", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-03-07", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-03-12", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-03-19", "t": "20:00", "e": "20:45", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-03-20", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-03-20", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：黃修女"}, {"d": "2027-03-21", "title": "聖枝主日", "cat": "禮儀", "allday": true}, {"d": "2027-03-21", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-03-25", "t": "20:00", "e": "23:00", "title": "主的晚餐+朝拜聖體", "cat": "禮儀"}, {"d": "2027-03-26", "t": "08:00", "e": "08:30", "title": "頌唸誦讀+晨禱", "cat": "禮儀"}, {"d": "2027-03-26", "t": "09:00", "e": "10:00", "title": "拜苦路", "cat": "禮儀"}, {"d": "2027-03-26", "t": "10:00", "e": "11:00", "title": "受難日默想", "cat": "禮儀"}, {"d": "2027-03-26", "t": "15:00", "e": "16:00", "title": "救主受難紀念", "cat": "禮儀"}, {"d": "2027-03-27", "t": "07:00", "e": "07:30", "title": "頌唸誦讀+晨禱", "cat": "禮儀"}, {"d": "2027-03-27", "t": "20:00", "e": "23:00", "title": "逾越節守夜禮：舉行入門聖事", "cat": "禮儀"}, {"d": "2027-03-28", "title": "復活主日", "cat": "禮儀", "allday": true}, {"d": "2027-03-28", "t": "10:30", "e": "11:30", "title": "嬰兒領洗", "cat": "禮儀"}, {"d": "2027-04-02", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30；20:00 復活八日慶期彌撒"}, {"d": "2027-04-02", "t": "20:00", "e": "21:00", "title": "復活八日慶期彌撒", "cat": "禮儀"}, {"d": "2027-04-03", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-04-04", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-04-05", "t": "20:00", "e": "21:00", "title": "聖母領報彌撒", "cat": "禮儀"}, {"d": "2027-04-11", "t": "12:00", "e": "13:00", "title": "新教友聚會", "cat": "活動"}, {"d": "2027-04-17", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-04-17", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：莫執事"}, {"d": "2027-04-18", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-05-01", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-05-02", "t": "11:30", "e": "12:30", "title": "聖母像出遊", "cat": "禮儀"}, {"d": "2027-05-07", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-05-15", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-05-15", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-05-16", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-05-30", "t": "11:30", "e": "12:30", "title": "聖體出遊", "cat": "禮儀"}, {"d": "2027-06-04", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-06-05", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-06-06", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-06-19", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-06-19", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：Sr. Wule"}, {"d": "2027-06-20", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-07-02", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-07-03", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-07-04", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-07-17", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-07-17", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-07-18", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-07-29", "d2": "2027-08-10", "title": "世界青年日 — 首爾", "cat": "活動", "allday": true}, {"d": "2027-08-01", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-08-06", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-08-07", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-08-14", "t": "18:00", "e": "19:00", "title": "主保瞻禮彌撒及晚餐", "cat": "禮儀"}, {"d": "2027-08-15", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-08-21", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-08-21", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-09-03", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-09-04", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-09-05", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-09-18", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-09-18", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福。講座：梁修女"}, {"d": "2027-09-19", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-09-26", "t": "10:30", "e": "11:30", "title": "教育主日：為天主教老師求恩彌撒", "cat": "禮儀"}, {"d": "2027-10-01", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-10-02", "t": "07:00", "e": "07:30", "title": "祝聖聖老楞佐堂週年感恩祭", "cat": "禮儀"}, {"d": "2027-10-02", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-10-03", "t": "11:30", "e": "12:30", "title": "聖母像出遊", "cat": "禮儀"}, {"d": "2027-10-04", "t": "20:00", "e": "21:00", "title": "ZOOM 玫瑰經", "cat": "禮儀"}, {"d": "2027-10-12", "t": "20:00", "e": "21:00", "title": "ZOOM 玫瑰經", "cat": "禮儀"}, {"d": "2027-10-16", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-10-16", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-10-17", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-10-20", "t": "20:00", "e": "21:00", "title": "ZOOM 玫瑰經", "cat": "禮儀"}, {"d": "2027-10-28", "t": "20:00", "e": "21:00", "title": "ZOOM 玫瑰經", "cat": "禮儀"}, {"d": "2027-11-02", "t": "07:00", "e": "08:00", "title": "追思已亡彌撒", "cat": "禮儀"}, {"d": "2027-11-02", "t": "16:00", "e": "17:00", "title": "追思已亡彌撒", "cat": "禮儀", "place": "長沙灣天主教墳場"}, {"d": "2027-11-02", "t": "20:00", "e": "21:00", "title": "追思已亡彌撒", "cat": "禮儀"}, {"d": "2027-11-05", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-11-06", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-11-07", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-11-20", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-11-20", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-11-21", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-12-03", "t": "07:30", "title": "首星期五敬禮", "cat": "禮儀", "rec": true, "note": "明供聖體 7:30、晚禱及聖體降福 19:30、敬禮耶穌聖心彌撒 20:00"}, {"d": "2027-12-04", "t": "07:30", "title": "首星期六敬禮", "cat": "禮儀", "rec": true, "note": "玫瑰經 7:30、修和聖事 16:30、玫瑰經 17:30"}, {"d": "2027-12-05", "t": "11:30", "title": "兒童明供聖體", "cat": "禮儀", "rec": true}, {"d": "2027-12-16", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-16", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-17", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-17", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-18", "t": "09:00", "title": "「喜樂同行者」", "cat": "活動", "rec": true}, {"d": "2027-12-18", "t": "14:30", "title": "「在主前」靈修時光", "cat": "活動", "note": "玫瑰經、明供聖體、靈修講座、修和聖事、晚禱、聖體降福"}, {"d": "2027-12-18", "t": "16:00", "e": "17:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-18", "t": "19:00", "e": "19:30", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-19", "t": "09:00", "title": "「每月一聚」主日茶座", "cat": "活動", "rec": true}, {"d": "2027-12-19", "t": "11:30", "e": "12:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-19", "t": "12:00", "e": "14:00", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-20", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-20", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-21", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-21", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-22", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-22", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-23", "t": "18:30", "e": "19:30", "title": "修和聖事", "cat": "禮儀"}, {"d": "2027-12-23", "t": "19:30", "e": "20:00", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-24", "t": "20:00", "e": "20:30", "title": "聖誕節九日敬禮", "cat": "禮儀"}, {"d": "2027-12-24", "t": "20:30", "e": "21:00", "title": "祝福馬槽", "cat": "禮儀"}, {"d": "2027-12-24", "t": "21:00", "e": "22:00", "title": "子夜彌撒", "cat": "禮儀"}, {"d": "2027-12-24", "t": "22:00", "e": "23:00", "title": "聖誕節「聚一聚」", "cat": "活動", "place": "前座禮堂"}, {"d": "2027-12-25", "t": "09:00", "e": "10:00", "title": "聖誕節彌撒", "cat": "禮儀"}, {"d": "2027-12-25", "t": "11:00", "e": "12:00", "title": "聖誕節彌撒", "cat": "禮儀", "place": "學校"}, {"d": "2027-12-25", "t": "16:00", "e": "17:00", "title": "聖誕節彌撒", "cat": "禮儀", "place": "明愛醫院"}, {"d": "2027-12-25", "t": "18:00", "e": "19:00", "title": "聖誕節彌撒", "cat": "禮儀", "note": "此台為聖誕節彌撒，並非聖家節主日的預期彌撒。"}];
+var Y = 2027, WD = ["日","一","二","三","四","五","六"];
+var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
+var dOf = function(s){ var p = s.split("-").map(Number); return new Date(p[0], p[1]-1, p[2]); };
+var pad = function(n){ return String(n).padStart(2,"0"); };
+var iso = function(d){ return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate()); };
+var doy = function(d){ return Math.round((d - new Date(Y,0,1)) / 864e5); };
+var SEASONS = [["2027-01-01","2027-01-10","聖誕期","gld"],["2027-01-11","2027-02-09","常年期","grn"],["2027-02-10","2027-03-24","四旬期","vio"],["2027-03-25","2027-03-27","逾越三日慶典","red"],["2027-03-28","2027-05-16","復活期","gld"],["2027-05-17","2027-11-27","常年期","grn"],["2027-11-28","2027-12-24","將臨期","vio"],["2027-12-25","2027-12-31","聖誕期","gld"]];
+var seasonOf = function(s){ return SEASONS.find(function(x){ return s >= x[0] && s <= x[1]; }); };
+var nth = function(m, wd, n){ var d = new Date(Y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate()+1); d.setDate(d.getDate() + 7*(n-1)); return iso(d); };
+var FRI = {"2027-01-01":"明供聖體 9:30","2027-02-05":"明供聖體 7:30、晚禱及聖體降福 19:30；20:00 除夕謝主彌撒","2027-03-05":"明供聖體 7:30、晚禱及聖體降福 19:30；20:00 拜苦路","2027-04-02":"明供聖體 7:30、晚禱及聖體降福 19:30；20:00 復活八日慶期彌撒"};
+var key = function(e){ return e.d + (e.allday ? "00" : (e.t || "99")); };
+var EV = [];
+function useRows(list){ EV = list.slice().sort(function(a,b){ return key(a).localeCompare(key(b)); }); }
+function parseCSV(text){
+  var out = [], row = [], cell = "", q = false;
+  for (var i = 0; i < text.length; i++) { var ch = text[i];
+    if (q) { if (ch === '"') { if (text[i+1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true; else if (ch === ",") { row.push(cell); cell = ""; }
+    else if (ch === "\n" || ch === "\r") { if (ch === "\r" && text[i+1] === "\n") i++; row.push(cell); out.push(row); row = []; cell = ""; }
+    else cell += ch; }
+  if (cell !== "" || row.length) { row.push(cell); out.push(row); }
+  return out;
+}
+function normDate(v){ v = String(v || "").trim(); if (!v) return "";
+  var m = v.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/); if (m) return m[1] + "-" + pad(m[2]) + "-" + pad(m[3]);
+  if (/^\d{5}$/.test(v)) { var d = new Date(Date.UTC(1899, 11, 30) + (+v) * 864e5); return d.getUTCFullYear() + "-" + pad(d.getUTCMonth()+1) + "-" + pad(d.getUTCDate()); }
+  return ""; }
+function normTime(v){ v = String(v || "").trim(); var m = v.match(/^(\d{1,2}):(\d{2})/); return m ? pad(m[1]) + ":" + m[2] : ""; }
+function fromCSV(text){
+  var t = parseCSV(text); if (t.length < 2) return null;
+  var h = t[0].map(function(x){ return x.trim(); }), ix = function(n){ return h.indexOf(n); };
+  var c = {d:ix("日期"), t:ix("開始"), e:ix("結束"), d2:ix("結束日期"), title:ix("標題"), cat:ix("類別"), rec:ix("恆常"), place:ix("地點"), note:ix("公開備註")};
+  if (c.d < 0 || c.title < 0) return null;
+  var list = [];
+  t.slice(1).forEach(function(r){ var d = normDate(r[c.d]), title = (r[c.title] || "").trim();
+    if (!d || !title || d.slice(0,4) !== String(Y)) return;
+    var st = c.t >= 0 ? (r[c.t] || "").trim() : "", o = {d:d, title:title, cat:(c.cat >= 0 && (r[c.cat] || "").trim() === "活動") ? "活動" : "禮儀"};
+    if (st === "全日" || /all/i.test(st)) o.allday = true; else if (normTime(st)) o.t = normTime(st);
+    if (c.e >= 0 && normTime(r[c.e])) o.e = normTime(r[c.e]);
+    if (c.d2 >= 0 && normDate(r[c.d2])) { o.d2 = normDate(r[c.d2]); o.allday = true; }
+    if (c.rec >= 0 && /^(true|是|y|yes|1)$/i.test((r[c.rec] || "").trim())) o.rec = 1;
+    if (c.place >= 0 && (r[c.place] || "").trim()) o.place = r[c.place].trim();
+    if (c.note >= 0 && (r[c.note] || "").trim()) o.note = r[c.note].trim();
+    list.push(o); });
+  return list.length ? list : null;
+}
+useRows(SNAPSHOT);
+var F = {lit:1, act:1, rec:1};
+var vis = function(e){ if (e.rec && !F.rec) return false; return e.cat === "禮儀" ? !!F.lit : !!F.act; };
+var colr = function(e){ return e.cat === "禮儀" ? "var(--lit)" : "var(--act)"; };
+var when = function(e){ return e.allday ? "全日" : e.t ? e.t + (e.e ? "–" + e.e : "") : ""; };
+
+$("legend").innerHTML = [["vio","將臨期／四旬期"],["gld","聖誕期／復活期"],["red","逾越三日慶典"],["grn","常年期"]].map(function(x){ return '<span><i style="background:var(--' + x[0] + ')"></i>' + x[1] + '</span>'; }).join("") + '<span><i class="dot" style="background:var(--lit)"></i>禮儀</span><span><i class="dot" style="background:var(--act)"></i>堂區活動</span>';
+
+var svg = $("ysvg");
+function drawYear(){
+  var W = svg.clientWidth, H = svg.clientHeight; if (!W) return;
+  var bw = W - 8, x = function(d){ return 4 + bw * doy(d) / 365; }, by = 84, bh = 44, o = "";
+  SEASONS.forEach(function(z){ var x0 = x(dOf(z[0])), x1 = x(dOf(z[1])) + bw/365;
+    o += '<rect x="' + x0 + '" y="' + by + '" width="' + (x1-x0) + '" height="' + bh + '" fill="var(--' + z[3] + ')"/>';
+    if (x1 - x0 > 70) o += '<text x="' + (x0+x1)/2 + '" y="' + (by+bh/2+5) + '" text-anchor="middle" style="fill:#fff;stroke:none;font-weight:700">' + z[2] + '</text>'; });
+  for (var m = 0; m < 12; m++) { var xm = x(new Date(Y,m,1));
+    o += '<line x1="' + xm + '" x2="' + xm + '" y1="' + (by-4) + '" y2="' + (by+bh+4) + '" stroke="#fff" stroke-width="2"/>';
+    o += '<text x="' + (xm + bw/24) + '" y="' + (H-6) + '" text-anchor="middle">' + (W < 520 ? m+1 : (m+1) + "月") + '</text>'; }
+  var st = {};
+  EV.filter(function(e){ return vis(e) && !e.rec; }).forEach(function(e){
+    var up = e.cat === "禮儀", d0 = dOf(e.d);
+    if (e.d2) { var x1 = x(dOf(e.d2)) + bw/365; o += '<rect x="' + x(d0) + '" y="' + (by+bh+8) + '" width="' + (x1-x(d0)) + '" height="8" rx="4" fill="var(--act)"/>'; if (W > 520) o += '<text x="' + (x1+4) + '" y="' + (by+bh+16) + '">' + esc(e.title.slice(0,4)) + '</text>'; return; }
+    var k = e.d + up, n = st[k] = (st[k] || 0) + 1, r = W < 520 ? 2.4 : 3.2, g = r*2 + 1.5;
+    var cy = up ? by - 6 - (n-1)*g - r : by + bh + 6 + (n-1)*g + r;
+    if (n <= 8) o += '<circle cx="' + (x(d0) + bw/730) + '" cy="' + cy + '" r="' + r + '" fill="' + colr(e) + '"/>';
+  });
+  if (W > 640) [["2027-03-28","復活節"],["2027-08-14","主保瞻禮"],["2027-12-25","聖誕節"]].forEach(function(a){ var xx = x(dOf(a[0])) + bw/730;
+    o += '<text x="' + xx + '" y="16" text-anchor="middle" style="font-weight:700">' + a[1] + '</text><line x1="' + xx + '" x2="' + xx + '" y1="22" y2="' + (by-36) + '" stroke="#6c6477" stroke-dasharray="2 3"/>'; });
+  svg.innerHTML = o;
+}
+var ro = new ResizeObserver(drawYear); ro.observe(svg);
+
+var today = iso(new Date()), MULTI = [];
+function months(){
+  var o = ""; MULTI = EV.filter(function(e){ return e.d2; });
+  for (var m = 0; m < 12; m++) {
+    var first = new Date(Y, m, 1), days = new Date(Y, m+1, 0).getDate();
+    var evs = EV.filter(function(e){ return vis(e) && !e.d2 && dOf(e.d).getMonth() === m; });
+    var g = WD.map(function(w){ return '<div class="wd">' + w + '</div>'; }).join("") + "<div></div>".repeat(first.getDay());
+    for (var d = 1; d <= days; d++) {
+      var di = iso(new Date(Y, m, d)), se = seasonOf(di), es = evs.filter(function(e){ return e.d === di; });
+      var wyd = MULTI.some(function(e){ return vis(e) && di >= e.d && di <= e.d2; }), has = es.length || wyd;
+      var dots = es.slice(0,4).map(function(e){ return '<i style="background:' + colr(e) + ';opacity:' + (e.rec ? .45 : 1) + '"></i>'; }).join("") + (wyd ? '<i style="background:var(--act);width:10px;border-radius:3px"></i>' : "");
+      g += '<button class="day' + (has ? " has" : "") + (new Date(Y,m,d).getDay() === 0 ? " sun" : "") + (di === today ? " today" : "") + '" style="--s:var(--' + se[3] + ')" data-d="' + di + '" aria-label="' + (m+1) + '月' + d + '日' + (es.length ? "，" + es.length + " 項" : "") + '"' + (has ? "" : ' tabindex="-1"') + '>' + d + '<span class="dots">' + dots + '</span></button>';
+    }
+    o += '<div class="mo"><h3>' + (m+1) + '月</h3><div class="grid">' + g + '</div></div>';
+  }
+  $("months").innerHTML = o;
+}
+var LIST = [];
+function agenda(){
+  LIST = []; var o = "";
+  for (var m = 1; m <= 12; m++) {
+    var evs = EV.filter(function(e){ return vis(e) && dOf(e.d).getMonth() === m-1; });
+    var mm = pad(m), mid = seasonOf("2027-" + mm + "-15");
+    var seas = SEASONS.filter(function(z){ return z[0].slice(5,7) <= mm && z[1].slice(5,7) >= mm; }).map(function(z){ return z[2]; }).filter(function(v,i,a){ return a.indexOf(v) === i; }).join("、");
+    var rows = evs.map(function(e){ LIST.push(e); var i = LIST.length - 1, dt = dOf(e.d);
+      var dl = (dt.getMonth()+1) + "/" + dt.getDate() + (e.d2 ? "–" + (dOf(e.d2).getMonth()+1) + "/" + dOf(e.d2).getDate() : "");
+      return '<div class="ev' + (e.rec ? " rec" : "") + '" style="--c:' + colr(e) + '" tabindex="0" role="button" data-i="' + i + '"><div class="dt">' + dl + '<small>星期' + WD[dt.getDay()] + '</small></div><div class="tm">' + esc(when(e)) + '</div><div><div class="ti">' + esc(e.title) + '</div>' + (e.place ? '<div class="pl">' + esc(e.place) + '</div>' : "") + '</div></div>'; }).join("");
+    o += '<div class="am" style="--s:var(--' + mid[3] + ')"><div><h3>' + m + '月</h3><div class="sea">' + seas + '</div></div><div>' + (rows || '<div class="empty">沒有符合篩選的項目</div>') + '</div></div>';
+  }
+  $("agenda").innerHTML = o;
+}
+var ov = $("ov"), card = $("card"), back = null;
+var FRAMED = window.self !== window.top; if (FRAMED) ov.classList.add("inframe");
+var lastY = 0; root.addEventListener("click", function(ev){ lastY = ev.pageY || 0; }, true);
+function open(es, di){
+  back = root.activeElement || document.activeElement;
+  card.style.marginTop = FRAMED ? Math.max(16, lastY - 160) + "px" : "";
+  var dd = di || es[0].d, se = seasonOf(dd), dt = dOf(dd);
+  card.style.setProperty("--s", "var(--" + se[3] + ")");
+  card.innerHTML = '<button class="x" id="x" aria-label="關閉">×</button><div class="hd">' + (dt.getMonth()+1) + '月' + dt.getDate() + '日 星期' + WD[dt.getDay()] + ' · ' + se[2] + '</div>' +
+    es.map(function(e, k){ return (k ? "<hr>" : "") + '<h3>' + esc(e.title) + '</h3><p>' + esc(when(e) + (e.d2 ? "（" + e.d.slice(5).replace("-","/") + "–" + e.d2.slice(5).replace("-","/") + "）" : "")) + '</p>' + (e.place ? '<p>地點：' + esc(e.place) + '</p>' : "") + (e.note ? '<p class="hd">' + esc(e.note) + '</p>' : ""); }).join("");
+  ov.classList.add("on"); $("x").focus();
+}
+function close(){ ov.classList.remove("on"); if (back && back.focus) back.focus(); }
+ov.addEventListener("click", function(ev){ if (ev.target === ov || ev.target.id === "x") close(); });
+root.addEventListener("keydown", function(ev){ if (ev.key === "Escape" && ov.classList.contains("on")) close(); });
+$("months").addEventListener("click", function(ev){ var b = ev.target.closest(".day.has"); if (!b) return; var di = b.dataset.d;
+  var es = EV.filter(function(e){ return vis(e) && e.d === di; });
+  MULTI.forEach(function(w){ if (vis(w) && di >= w.d && di <= w.d2 && es.indexOf(w) < 0) es.push(w); });
+  if (es.length) open(es, di); });
+var pick = function(ev){ var r = ev.target.closest(".ev"); if (r) open([LIST[+r.dataset.i]], null); };
+$("agenda").addEventListener("click", pick);
+$("agenda").addEventListener("keydown", function(ev){ if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(ev); } });
+["lit","act","rec"].forEach(function(k){ var b = $("f-" + k); b.addEventListener("click", function(){ F[k] = F[k] ? 0 : 1; b.setAttribute("aria-pressed", F[k] ? "true" : "false"); drawYear(); months(); agenda(); }); });
+function render(){ drawYear(); months(); agenda(); }
+var CK = "slc-cal-2027-csv";
+try { var c0 = JSON.parse(localStorage.getItem(CK) || "null"); if (c0 && c0.rows && c0.rows.length) { useRows(c0.rows); $("upd").textContent = "資料：" + c0.at; } } catch (err) {}
+render();
+if (CSV_URL.indexOf("http") === 0) {
+  fetch(CSV_URL + (CSV_URL.indexOf("?") < 0 ? "?" : "&") + "_=" + Math.floor(Date.now() / 300000), {cache:"no-store"})
+    .then(function(r){ if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(function(txt){ var rows = fromCSV(txt); if (!rows) throw new Error("no rows");
+      useRows(rows); var now = new Date(), at = iso(now) + " " + pad(now.getHours()) + ":" + pad(now.getMinutes());
+      $("upd").textContent = "資料已於 " + at + " 從堂區資料表更新";
+      try { localStorage.setItem(CK, JSON.stringify({at: at, rows: rows})); } catch (err) {}
+      render(); })
+    .catch(function(){ /* keep the snapshot or cached copy */ });
+}
+if (FRAMED) { var post = function(){ var h = Math.ceil(document.documentElement.scrollHeight); parent.postMessage({slcCalHeight: h}, "*"); };
+  var hro = new ResizeObserver(post); hro.observe(document.body); post(); }
+})();
+</script>
+</body>
+</html>
